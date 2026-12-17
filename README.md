@@ -19,7 +19,7 @@
 
 | 功能 | 项目站点地址示例 |
 | --- | --- |
-| 拆礼盒、看完整动画 | [站点地址示例](https://duki-web.github.io/Star-Wish/) |
+| 拆礼盒、看完整动画 | [站点效果示例](https://duki-web.github.io/Star-Wish/) |
 | 跳过开场，直接看树 | [树顶的星星和飘雪中的圣诞树](https://duki-web.github.io/Star-Wish/?grown) |
 | 在线打包和预览相册 | [在线打包](https://duki-web.github.io/Star-Wish/album-maker.html) |
 
