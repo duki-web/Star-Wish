@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; frame-src 'self' about:; media-src blob: https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>星光圣诞树 · 公开相册打包工具</title>
+<style>
+:root { color-scheme:dark; --sky:#10152d; --ice:#bcc6e4; --snow:#fff2db; --rose:#ffd2d9; --lake:#212748 }
+* {box-sizing:border-box}
+body {margin:0;background:radial-gradient(ellipse at 20% 45%,var(--lake),var(--sky) 68%);color:var(--snow);min-height:100svh;display:grid;place-items:center;font:15px/1.7 'Microsoft YaHei',sans-serif;padding:32px 5vw}
+main {width:min(100%,980px);display:grid;grid-template-columns:42% 1fr;align-items:center;gap:5%}
+header {text-align:center;position:relative}
+header img{width:100%;display:block;mask-image:radial-gradient(ellipse 50% 57%,black 62%,transparent 100%)}
+h1{font:600 clamp(30px,3.4vw,45px)/1.4 'STSong','SimSun',serif;letter-spacing:.1em;margin:12px 0 0}
+.en {font:italic 23px Georgia,serif;color:var(--rose)}
+p {margin:6px 0;color:var(--ice)}
+section {min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font-size:20px;font-weight:500;margin:0}
+#count {font:16px Georgia,serif;color:var(--rose)}
+button,input{font:inherit;color:inherit}
+button {cursor:pointer;border:0;background:none;color:var(--rose);padding:6px}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+[hidden]{display:none!important}
+#drop{border:1px dashed #bcc6e477;background:#10152d66;border-radius:14px;margin:14px 0;padding:19px;text-align:center}
+#drop.active{background:var(--lake);border-color:var(--rose)}
+#drop:has(#grid:empty){padding:34px 12px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:10px;overflow:auto;max-height:max(180px,34vh);padding:3px}
+#grid:not(:empty){margin-bottom:12px}
+figure{margin:0;position:relative;background:var(--snow);padding:4px;align-self:start;width:100%;max-width:158px;justify-self:center}
+figure input{width:100%;color:var(--sky);background:none;border:none;font-size:14px;padding:5px 0;text-align:center}
+figure input:focus-visible{outline:2px solid #775075}
+figure input::placeholder{color:#665469}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:var(--sky)}
+figure button{position:absolute;right:4px;top:4px;background:var(--sky);color:var(--snow);padding:0;width:28px;height:28px;font-size:20px;line-height:1}
+#choose{font-size:16px;border-radius:30px;background:var(--lake);border:1px solid #ffd2d980;padding:8px 22px}
+#choose:hover{border-color:var(--rose)}
+.small,#status{font-size:13px;color:var(--ice);overflow-wrap:anywhere}
+#status{color:var(--rose);margin:10px 0;min-height:1.7em}
+label.row{margin-top:10px}
+label.row input{border:1px solid #bcc6e455;border-radius:8px;padding:7px 12px;background:var(--sky);width:68%;font-size:16px}
+.check{display:flex;align-items:flex-start;margin:22px 0 15px;cursor:pointer;font-size:14px}
+#consent{accent-color:var(--rose);width:18px;height:18px;flex:none;margin:3px 10px 0 0}
+#save{width:100%;background:var(--rose);color:var(--sky);font-weight:bold;border-radius:10px;padding:12px}
+#save:not(:disabled):hover{background:var(--snow)}
+.actions{display:flex;gap:10px}
+#preview{flex:none;border:1px solid #ffd2d98c;border-radius:10px;padding:10px 16px}
+#preview:not(:disabled):hover{background:var(--lake)}
+#viewer{padding:0;border:none;background:var(--sky);max-width:none;max-height:none;width:100%;height:100%;margin:0}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#viewer .row{padding:6px 16px;font-size:14px}
+#viewer iframe{display:block;width:100%;height:100%;border:none}
+header a{display:inline-block;color:var(--rose);font-size:14px;text-underline-offset:5px;padding:6px 0}
+@media(max-width:380px){.actions{flex-direction:column}}
+@media(max-width:760px){body{padding:24px 6vw;align-items:start}main{display:block;max-width:510px}header{display:grid;grid-template-columns:32% 1fr;align-items:center;text-align:left;margin-bottom:24px}h1{font-size:clamp(22px,6vw,31px);margin-top:4px}.en{font-size:19px}header p{font-size:12px}#drop:has(#grid:empty){padding:26px 8px}}
+</style>
+<main>
+<header><img src="data:image/webp;base64,__TREE__" alt="树顶亮起金星的粉色圣诞树"><div><div class="en">Starlight Tree</div><h1>圣诞树相册</h1><p>把照片挂上树，分享给打开链接的人。</p></div></header>
+<section>
+<div class="row"><h2>公开照片 <span id="count">0 / 120</span></h2><button id="clear" hidden>全部移除</button></div>
+<div id="drop">
+<div id="grid"></div>
+<input id="files" type="file" accept="image/*" multiple hidden>
+<button id="choose">＋ 选择照片</button>
+<p class="small">可拖入照片，在每张照片下写一句话或颜文字。</p>
+</div>
+<label class="row">收礼人<input id="recipient" maxlength="24" placeholder="输入名字" autocomplete="off"></label>
+<label class="row">显示歌名<input id="song" maxlength="80" placeholder="输入歌名" autocomplete="off"></label>
+<label class="check"><input id="consent" type="checkbox">我确认部署后，所有能打开网站的人都能看到并下载这些照片。</label>
+<div class="actions"><button id="preview" disabled>预览我的相册</button><button id="save" disabled>下载 Pages 部署包</button></div>
+<div id="status" role="status">照片只在本机处理，打包时会压缩并移除原文件名。</div>
+<p class="small">把下载的 ZIP 上传到原 Cloudflare Pages 项目，创建新的生产部署。以后打开正式网址就能看到相册。更换照片时，请重新打包并部署。</p>
+</section>
+</main>
+<dialog id="viewer" aria-label="相册预览">
+  <div class="row"><span>本机预览 · 尚未发布</span><button id="back" autofocus>返回编辑 ×</button></div>
+</dialog>
+<script>
+'use strict';
+const site = __SITE__;
+const byId = id => document.getElementById(id);
+const photos = [], grid = byId('grid'), choose = byId('choose'), files = byId('files');
+const save = byId('save'), clearAll = byId('clear'), consent = byId('consent');
+const recipient = byId('recipient'), statusText = byId('status'), drop = byId('drop');
+const decode = key => Uint8Array.from(atob(site[key]), c => c.charCodeAt(0));
+const html = new TextDecoder().decode(decode('index.html'));
+const song = byId('song');
+const preview = byId('preview'), viewer = byId('viewer');
+const template = new DOMParser().parseFromString(html, 'text/html');
+const title = template.getElementById('trackTitle');
+recipient.value = template.body.dataset.recipient;
+song.value = title.textContent;
+let busy = false;
+function update() {
+  byId('count').textContent = photos.length + ' / 120';
+  choose.textContent = photos.length ? '＋ 继续添加' : '＋ 选择照片';
+  clearAll.hidden = !photos.length;
+  clearAll.disabled = grid.inert = consent.disabled = busy;
+  choose.disabled = busy || photos.length === 120;
+  preview.disabled = busy || !photos.length || !recipient.value.trim() || !song.value.trim();
+  save.disabled = preview.disabled || !consent.checked;
+}
+consent.onchange = recipient.oninput = song.oninput = update;
+choose.onclick = () => files.click();
+files.onchange = () => { add(Array.from(files.files)); files.value = ''; };
+window.ondragover = e => { e.preventDefault(); drop.classList.add('active'); };
+window.ondragleave = () => drop.classList.remove('active');
+window.ondrop = e => { e.preventDefault(); drop.classList.remove('active'); add(Array.from(e.dataTransfer.files)); };
+function remove(photo) {
+  URL.revokeObjectURL(photo.url);
+  photo.frame.remove();
+  photos.splice(photos.indexOf(photo),1);
+  consent.checked = false;
+  statusText.textContent = photos.length ? '请核对剩余照片后再下载。' : '已移除所有照片，原文件保留在本机。';
+  update();
+}
+clearAll.onclick = () => photos.slice().forEach(remove);
+async function convert(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const k = Math.min(1,960/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(img.naturalWidth*k));
+    canvas.height = Math.max(1,Math.round(img.naturalHeight*k));
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#10152d'; g.fillRect(0,0,canvas.width,canvas.height);
+    g.imageSmoothingQuality = 'high'; g.drawImage(img,0,0,canvas.width,canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',.88));
+    if (!blob || blob.type !== 'image/jpeg') throw Error('JPEG');
+    return blob;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function add(list) {
+  if (busy || !list.length) return;
+  busy = true; consent.checked = false; update();
+  let failed = 0, skipped = 0;
+  for (const [i,file] of list.entries()) {
+    if (photos.length === 120) { skipped = list.length-i; break; }
+    statusText.textContent = '正在处理 ' + (i+1) + ' / ' + list.length;
+    try {
+      const blob = await convert(file);
+      const frame = document.createElement('figure');
+      const caption = document.createElement('input');
+      caption.type = 'text'; caption.maxLength = 64; caption.placeholder = '写下说明';
+      caption.setAttribute('aria-label',file.name+' 的照片说明');
+      const photo = {blob,frame,caption,url:URL.createObjectURL(blob)};
+      const img = new Image(); img.src = photo.url; img.alt = file.name;
+      const del = document.createElement('button'); del.textContent = '×';
+      del.setAttribute('aria-label','移除 '+file.name); del.onclick = () => remove(photo);
+      frame.append(img,del,caption); grid.append(frame); photos.push(photo);
+    } catch { failed++; }
+  }
+  busy = false; update();
+  statusText.textContent = [failed && failed+' 张无法读取，请先转成 JPG。',skipped && skipped+' 张超出上限。',photos.length && '已选 '+photos.length+' 张，请核对后下载。'].filter(Boolean).join(' ');
+}
+
+__ZIP__
+
+function pageHTML() {
+  template.body.dataset.recipient = recipient.value.trim();
+  title.textContent = song.value.trim();
+  return '<!DOCTYPE html>' + template.documentElement.outerHTML;
+}
+const photoName = (p,i) => (p.caption.value.trim() || '照片 '+(i+1))+'.jpg';
+preview.onclick = () => {
+  if (preview.disabled || viewer.open) return;
+  const frame = document.createElement('iframe');
+  frame.title = '圣诞树与我的相册';
+  frame.albumDraft = photos.map((p,i) => ({name:photoName(p,i),url:p.url}));
+  frame.srcdoc = pageHTML();
+  viewer.append(frame);
+  viewer.showModal();
+  document.body.style.overflow = 'hidden';
+};
+byId('back').onclick = () => viewer.close();
+viewer.onclose = () => {
+  viewer.querySelector('iframe')?.remove();
+  document.body.style.overflow = '';
+  preview.focus();
+};
+
+save.onclick = async () => {
+  if(save.disabled) return;
+  busy = true; update(); recipient.disabled = song.disabled = true;
+  statusText.textContent = '正在生成部署包…';
+  try {
+    const page = pageHTML();
+    const entries = [['index.html',encoder.encode(page)],['404.html',decode('404.html')],['_headers',decode('_headers')]];
+    const gallery = [];
+    for(const [i,p] of photos.entries()) {
+      const url = 'gallery/'+(i+1)+'.jpg';
+      gallery.push({name:photoName(p,i),url});
+      entries.push([url,new Uint8Array(await p.blob.arrayBuffer())]);
+    }
+    entries.push(['photos.json',encoder.encode(JSON.stringify(gallery,null,2)+'\n')]);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([...zipParts(entries)], {type:'application/zip'}));
+    link.download = 'christmas-tree-album.zip';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href),60000);
+    statusText.textContent = '已生成 christmas-tree-album.zip，包含 '+photos.length+' 张照片。';
+  } catch {
+    statusText.textContent = '打包失败，请减少照片数量后重试。';
+  } finally { busy = false; recipient.disabled = song.disabled = false; update(); }
+};
+update();
+</script>
+</html>
+

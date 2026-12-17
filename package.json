@@ -1,0 +1,14 @@
+{
+  "name": "christmas-tree",
+  "version": "1.6.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "album": "node make-album.mjs",
+    "build": "node build.mjs && node make-album.mjs",
+    "dev": "npm run build && npx --yes wrangler@4.174.0 pages dev dist",
+    "deploy": "npm run build && npx --yes wrangler@4.174.0 pages deploy dist",
+    "test": "node --test build.test.mjs",
+    "package": "npm run build && node pack.mjs"
+  }
+}

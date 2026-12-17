@@ -1,0 +1,11 @@
+把图片直接放在此目录下。安装 Python 3 后，在上一级目录运行
+python server.py，或在 Windows 上双击 start.bat。
+打开 http://127.0.0.1:8765/ 即可自动读取按文件名排序的前 120 张图片。
+
+支持 JPG、JPEG、PNG、WebP、GIF、BMP 和 AVIF。子文件夹不会被扫描。
+直接打开 index.html 或使用 GitHub Pages 时，请点「文件夹」或「相册」选择照片。
+
+此目录用于存放私人照片。通过 GitHub 网页手动上传项目时，只保留本说明文件。
+
+Local photos only. Run python server.py from the project root for automatic
+loading, or select photos in the browser. Keep personal files out of commits.
