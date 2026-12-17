@@ -13,10 +13,6 @@
 
 仓库里已经生成了两个可以直接发布的页面，无需安装软件或配置密钥。解压后可以先双击 [演示首页](docs/index.html)，再点击左上角的「相册打包工具」。
 
-1. 把解压后的内容放到 GitHub 仓库根目录，确认能直接看到 docs/index.html 和 docs/album-maker.html。
-2. 打开仓库 **Settings → Pages**，在 **Build and deployment** 选择 **Deploy from a branch**。
-3. 选择 **main**（或实际上传的分支）和 **/docs**，点击 **Save**。首次发布完成后，点击 **Visit site**。
-
 | 功能 | 项目站点地址示例 |
 | --- | --- |
 | 拆礼盒、看完整动画 | [站点效果示例](https://duki-web.github.io/Star-Wish/) |
@@ -28,15 +24,19 @@
 GitHub 演示只使用默认插画。不要将私人相册放进 docs 或上传到公开仓库。修改源码后运行 npm run build，将更新的 docs 和根目录的 album-maker.html 一并提交。只更新演示与工具可以运行 npm run album。
 
 ## 快速开始
+## Cloudflare Pages 直接上传
 
-| 想做什么 | 操作 | 得到什么 |
-| --- | --- | --- |
-| 直接体验 | 打开 [index.html](index.html) | 星星点水、绕树登顶和默认插画 |
-| 带照片分享 | 下载仓库并解压，双击 [album-maker.html](album-maker.html) | 含自定义相册的 christmas-tree-album.zip |
-| 从源码打包 | 安装 Node.js 24，双击 package.bat 或运行 `npm run package` | christmas-tree-pages.zip，含 public-photos 里的公开图片 |
-| 用 GitHub 自动部署 | 连接仓库，构建命令 `npm run build`，输出目录 `dist` | 随代码更新的网站 |
+1. 进入 Cloudflare 控制台的 **Workers & Pages**，创建应用时从页面下方进入 **Pages**。若已经有直接上传项目，请进入该项目创建新部署。
+2. 选择 **Drag and drop your files**，上传 **christmas-tree-pages.zip**，也可以上传本地构建生成的 **dist** 文件夹。源码包和预览视频不需要上传。
+3. 确认部署后打开控制台提供的网址，直接访问首页即可从礼盒开始。
 
-**上传 GitHub 时**，将源码包解压，把里面的文件和目录放到仓库根目录。首页应直接看到 `index.html`、`package.json` 和 `README.md`。保留 `.gitignore` 和 `.gitattributes`。网页手动上传时，检查是否误选个人照片、带名字的贺卡、部署 ZIP 或本地配置。
+已有直接上传项目可以继续用 ZIP 更新。如需推送代码自动发布，另建 Git 集成项目。Git 集成项目不支持控制台拖放 ZIP。详见 [Cloudflare 直接上传说明](https://developers.cloudflare.com/pages/get-started/direct-upload/)。
+
+## 通过源码构建公开相册
+
+将允许公开的照片放在 `public-photos/` 顶层后重新构建。按文件名排序发布前 120 张图片，支持 JPG、JPEG、PNG、WebP、GIF、BMP 和 AVIF，每张不超过 25 MiB。原图和文件名将公开，请先检查照片和位置元数据。若要移除，删除对应图片并重新部署，注意旧部署和 Git 历史中可能仍有原图。
+
+浏览器手动选择的照片和音乐不会上传。请留意相册中显示的本机保存状态。本机私有目录 `photos/` 仅供原版 Python 预览使用，Pages 构建不会复制。手势识别需要相机权限和网络，其他操作不需要摄像头。
 
 ### 源码导航
 
@@ -81,33 +81,6 @@ GitHub 演示只使用默认插画。不要将私人相册放进 docs 或上传�
 - 点击右上角“定制祝福”，输入名字并选择“预览礼盒”即可重播。下载的 HTML 贺卡也包含动画，使用默认插画和音乐。
 - 修改源码 index.html 中的 `data-recipient="亲爱的你"` 可更换所有访客看到的默认名字。保留原作者和许可声明。
 - 若要调整动画，在 index.html 中搜索 `GIFT_END`（开盒到起飞）、`hits`（三次触水时刻）、`wishAt`（飞行轨迹）、`drawImpacts`（水花）、lakeFragment（湖面与倒影）、`drawCrown`（树顶闪光）。修改后重新构建部署包。
-
-## Cloudflare Pages 直接上传
-
-1. 进入 Cloudflare 控制台的 **Workers & Pages**，创建应用时从页面下方进入 **Pages**。若已经有直接上传项目，请进入该项目创建新部署。
-2. 选择 **Drag and drop your files**，上传 **christmas-tree-pages.zip**，也可以上传本地构建生成的 **dist** 文件夹。源码包和预览视频不需要上传。
-3. 确认部署后打开控制台提供的网址，直接访问首页即可从礼盒开始。
-
-已有直接上传项目可以继续用 ZIP 更新。如需推送代码自动发布，另建 Git 集成项目。Git 集成项目不支持控制台拖放 ZIP。详见 [Cloudflare 直接上传说明](https://developers.cloudflare.com/pages/get-started/direct-upload/)。
-
-## 用 GitHub 自动部署
-
-将源码 ZIP 解压后的内容提交到仓库根目录，保留 .gitignore 文件。在 Pages 选择导入 Git 仓库，连接自己的仓库。若自定义项目名，同步修改 wrangler.toml 中的 name。
-
-| 设置 | 内容 |
-| --- | --- |
-| 生产分支 | main 或实际生产分支 |
-| 框架预设 | None |
-| 构建命令 | `npm run build` |
-| 输出目录 | `dist` |
-| 根目录 | package.json 在仓库根目录时留空 |
-| 环境变量 | 留空 |
-
-## 通过源码构建公开相册
-
-将允许公开的照片放在 `public-photos/` 顶层后重新构建。按文件名排序发布前 120 张图片，支持 JPG、JPEG、PNG、WebP、GIF、BMP 和 AVIF，每张不超过 25 MiB。原图和文件名将公开，请先检查照片和位置元数据。若要移除，删除对应图片并重新部署，注意旧部署和 Git 历史中可能仍有原图。
-
-浏览器手动选择的照片和音乐不会上传。请留意相册中显示的本机保存状态。本机私有目录 `photos/` 仅供原版 Python 预览使用，Pages 构建不会复制。手势识别需要相机权限和网络，其他操作不需要摄像头。
 
 ## 本地验证与发布
 
