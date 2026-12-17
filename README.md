@@ -19,9 +19,9 @@
 
 | 功能 | 项目站点地址示例 |
 | --- | --- |
-| [拆礼盒、看完整动画] | (https://duki-web.github.io/Star-Wish/) |
-| 跳过开场，直接看树 | [https://USERNAME.github.io/REPO](https://duki-web.github.io/Star-Wish/?grown) |
-| 在线打包和预览相册 | [https://USERNAME.github.io/REPO](https://duki-web.github.io/Star-Wish/album-maker.html) |
+| 拆礼盒、看完整动画 | [站点地址示例](https://duki-web.github.io/Star-Wish/) |
+| 跳过开场，直接看树 | [树顶的星星和飘雪中的圣诞树](https://duki-web.github.io/Star-Wish/?grown) |
+| 在线打包和预览相册 | [在线打包](https://duki-web.github.io/Star-Wish/album-maker.html) |
 
 将 USERNAME 和 REPO 换成你的用户名和仓库名。页面间使用相对路径，改仓库名也能跳转。GitHub 项目首页的 About 可填写自己的演示网址。
 
