@@ -23,8 +23,6 @@
 | 跳过开场，直接看树 | [树顶的星星和飘雪中的圣诞树](https://duki-web.github.io/Star-Wish/?grown) |
 | 在线打包和预览相册 | [在线打包](https://duki-web.github.io/Star-Wish/album-maker.html) |
 
-将 USERNAME 和 REPO 换成你的用户名和仓库名。页面间使用相对路径，改仓库名也能跳转。GitHub 项目首页的 About 可填写自己的演示网址。
-
 选好照片后，点「预览我的相册」检查礼盒、歌名和相册，再点「返回编辑」继续调整。照片在浏览器内处理，刷新或关闭工具会丢失草稿。预览时音乐仍会请求在线音源，摄像头手势请在演示首页或正式部署后体验。确认分享后再下载 ZIP。下载的部署包不含打包工具入口。
 
 GitHub 演示只使用默认插画。不要将私人相册放进 docs 或上传到公开仓库。修改源码后运行 npm run build，将更新的 docs 和根目录的 album-maker.html 一并提交。只更新演示与工具可以运行 npm run album。
